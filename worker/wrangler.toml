@@ -1,9 +1,13 @@
-name = "uptimeflare_worker"
-main = "src/index.ts"
-compatibility_date = "2025-04-02"
-compatibility_flags = [ "nodejs_compat" ]
+name = "uptimeflare"
+compatibility_date = "2023-12-18"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = ".vercel/output/static"
 
-[[d1_databases]]
-binding = "UPTIMEFLARE_D1"
-database_name = "uptimeflare_d1"
-database_id = "00000000-0000-0000-0000-000000000000"
+[[kv_namespaces]]
+binding = "KV"
+# 下面这个是你上一张截图里的真实 KV 数据库 ID
+id = "07094a39cf044e31869e07f8115c8552"
+
+[triggers]
+# 这里代表每 5 分钟执行一次监控测速
+crons = ["*/5 * * * *"]
