@@ -1,6 +1,7 @@
+name = "uptimeflarenew"
+pages_build_output_dir = ".vercel/output/static"
 compatibility_date = "2023-12-18"
 compatibility_flags = ["nodejs_compat"]
-pages_build_output_dir = ".vercel/output/static"
 
 [[kv_namespaces]]
 binding = "KV"
