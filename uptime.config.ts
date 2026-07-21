@@ -1,134 +1,122 @@
-// This is a simplified example config file for quickstart
-// Some not frequently used features are omitted/commented out here
-// For a full-featured example, please refer to `uptime.config.full.ts`
+// 这是一个用于快速启动的简化版示例配置文件
+// 此处省略/注释掉了一些不常用的功能
+// 如需全功能示例，请参考 `uptime.config.full.ts`
 
-// Don't edit this line
+// 请勿编辑此行
 import { MaintenanceConfig, PageConfig, WorkerConfig } from './types/config'
 
 const pageConfig: PageConfig = {
-  // Title for your status page
-  title: "lyc8503's Status Page",
-  // Links shown at the header of your status page, could set `highlight` to `true`
+  // 状态页的标题
+  title: "TokenPlus 监控状态页",
+  // 状态页头部显示的链接，可以将 `highlight` 设置为 `true` 来高亮显示
   links: [
-    { link: 'https://github.com/lyc8503', label: 'GitHub' },
-    { link: 'https://blog.lyc8503.net/', label: 'Blog' },
-    { link: 'mailto:me@lyc8503.net', label: 'Email Me', highlight: true },
+    { link: 'https://tokenplus.io', label: 'TokenPlus' },
+    { link: 'https://www.tokenplus.io', label: 'TokenPlus (WWW)' }, 
   ],
 }
 
 const workerConfig: WorkerConfig = {
-  // Define all your monitors here
+  // 在这里定义所有的监控项
   monitors: [
-    // Example HTTP Monitor
+    // 第一个监控项：TokenPlus 主站
     {
-      // `id` should be unique, history will be kept if the `id` remains constant
-      id: 'foo_monitor',
-      // `name` is used at status page and callback message
-      name: 'My API Monitor',
-      // `method` should be a valid HTTP Method
+      // `id` 必须是唯一的，如果 `id` 保持不变，历史数据将被保留
+      id: 'tokenplus_main',
+      // `name` 用于在状态页显示以及报警消息中提示
+      name: 'TokenPlus 主域名',
+      // `method` 必须是有效的 HTTP 方法
       method: 'GET',
-      // `target` is a valid URL
-      target: 'https://example.com',
-      // [OPTIONAL] `tooltip` is ONLY used at status page to show a tooltip
-      tooltip: 'This is a tooltip for this monitor',
-      // [OPTIONAL] `statusPageLink` is ONLY used for clickable link at status page
-      statusPageLink: 'https://example.com',
-      // [OPTIONAL] `expectedCodes` is an array of acceptable HTTP response codes, if not specified, default to 2xx
+      // `target` 是要监控的有效 URL
+      target: 'https://tokenplus.io',
+      // [可选] `tooltip` 仅用于在状态页鼠标悬停时显示的提示文本
+      tooltip: '监控 TokenPlus 主站连通性',
+      // [可选] `statusPageLink` 仅用于在状态页上作为可点击的链接
+      statusPageLink: 'https://tokenplus.io',
+      // [可选] `expectedCodes` 是可接受的 HTTP 响应状态码数组，如果未指定，默认接受所有 2xx 状态码
       expectedCodes: [200],
-      // [OPTIONAL] `timeout` in millisecond, if not specified, default to 10000
+      // [可选] `timeout` 超时时间（毫秒），10秒即 10000
       timeout: 10000,
-      // [OPTIONAL] headers to be sent
-      headers: {
-        'User-Agent': 'Uptimeflare',
-        Authorization: 'Bearer YOUR_TOKEN_HERE',
-      },
-      // [OPTIONAL] body to be sent (require POST/PUT/PATCH method)
-      // body: 'Hello, world!',
-      // [OPTIONAL] if specified, the response must contains the keyword to be considered as operational.
-      // responseKeyword: 'success',
-      // [OPTIONAL] if specified, the response must NOT contains the keyword to be considered as operational.
-      // responseForbiddenKeyword: 'bad gateway',
-      // [OPTIONAL] if specified, will call the check proxy to check the monitor, mainly for geo-specific checks
-      // refer to docs https://github.com/lyc8503/UptimeFlare/wiki/Check-proxy-setup before setting this value
-      // currently supports `worker://`, `globalping://` and `http(s)://` proxies
-      // checkProxy: 'worker://weur',
-      // [OPTIONAL] if true, the check will fallback to local if the specified proxy is down
-      // checkProxyFallback: true,
+      // [可选] 需要发送的请求头
+      // headers: {
+      //   'User-Agent': 'Uptimeflare',
+      // },
     },
-    // Example TCP Monitor
+    // 第二个监控项：TokenPlus WWW 站点
     {
-      id: 'test_tcp_monitor',
-      name: 'Example TCP Monitor',
-      // `method` should be `TCP_PING` for tcp monitors
-      method: 'TCP_PING',
-      // `target` should be `host:port` for tcp monitors
-      target: '1.2.3.4:22',
-      tooltip: 'My production server SSH',
-      statusPageLink: 'https://example.com',
-      timeout: 5000,
+      id: 'tokenplus_www',
+      name: 'TokenPlus WWW',
+      method: 'GET',
+      target: 'https://www.tokenplus.io',
+      tooltip: '监控 TokenPlus WWW域名连通性',
+      statusPageLink: 'https://www.tokenplus.io',
+      expectedCodes: [200],
+      timeout: 10000,
     },
   ],
-  // [Optional] Notification settings
+  // [可选] 报警通知设置
   notification: {
-    // [Optional] Notification webhook settings, if not specified, no notification will be sent
-    // More info at Wiki: https://github.com/lyc8503/UptimeFlare/wiki/Setup-notification
-    webhook: {
-      // [Required] webhook URL (example: Telegram Bot API)
-      url: 'https://api.telegram.org/bot123456:ABCDEF/sendMessage',
-      // [Optional] HTTP method, default to 'GET' for payloadType=param, 'POST' otherwise
-      // method: 'POST',
-      // [Optional] headers to be sent
-      // headers: {
-      //   foo: 'bar',
-      // },
-      // [Required] Specify how to encode the payload
-      // Should be one of 'param', 'json' or 'x-www-form-urlencoded'
-      // 'param': append url-encoded payload to URL search parameters
-      // 'json': POST json payload as body, set content-type header to 'application/json'
-      // 'x-www-form-urlencoded': POST url-encoded payload as body, set content-type header to 'x-www-form-urlencoded'
-      payloadType: 'x-www-form-urlencoded',
-      // [Required] payload to be sent
-      // $MSG will be replaced with the human-readable notification message
-      payload: {
-        chat_id: 12345678,
-        text: '$MSG',
-      },
-      // [Optional] timeout calling this webhook, in millisecond, default to 5000
-      timeout: 10000,
-    },
-    // [Optional] timezone used in notification messages, default to "Etc/GMT"
+    // [可选] Webhook 报警设置，如果不配置，将不会发送任何报警通知
+    // 更多信息请参阅 Wiki: https://github.com/lyc8503/UptimeFlare/wiki/Setup-notification
+    // webhook: {
+    //   // [必填] Webhook URL (例如: 钉钉/飞书/Telegram 机器人的 API 地址)
+    //   url: 'https://api.telegram.org/bot123456:ABCDEF/sendMessage',
+    //   // [可选] HTTP 方法，payloadType=param 时默认为 'GET'，其他情况默认为 'POST'
+    //   // method: 'POST',
+    //   // [可选] 需要发送的请求头
+    //   // headers: {
+    //   //    foo: 'bar',
+    //   // },
+    //   // [必填] 指定如何对 payload 进行编码
+    //   // 必须是 'param', 'json' 或 'x-www-form-urlencoded' 之一
+    //   // 'param': 将 url 编码的 payload 附加到 URL 的查询参数中
+    //   // 'json': 将 json payload 作为请求体 POST，设置 content-type 头为 'application/json'
+    //   // 'x-www-form-urlencoded': 将 url 编码的 payload 作为请求体 POST，设置 content-type 头为 'x-www-form-urlencoded'
+    //   payloadType: 'json',
+    //   // [必填] 要发送的 payload (载荷)
+    //   // $MSG 将会被自动替换为人类可读的报警消息文本
+    //   payload: {
+    //     msgtype: "text",
+    //     text: {
+    //         content: "监控报警: $MSG"
+    //     }
+    //   },
+    //   // [可选] 调用此 webhook 的超时时间（毫秒），默认为 5000
+    //   timeout: 10000,
+    // },
+    // [可选] 报警消息中使用的时区，默认为 "Etc/GMT"
     timeZone: 'Asia/Shanghai',
-    // [Optional] grace period in minutes before sending a notification
-    // notification will be sent only if the monitor is down for N continuous checks after the initial failure
-    // if not specified, notification will be sent immediately
+    // [可选] 发送通知前的宽限期（分钟）
+    // 只有在初次失败后，监控项连续 N 次检查都处于宕机状态时，才会发送报警
+    // 如果未指定，只要检测到失败就会立即发送报警
     gracePeriod: 5,
   },
 }
 
-// You can define multiple maintenances here
-// During maintenance, an alert will be shown at status page
-// Also, related downtime notifications will be skipped (if any)
-// Of course, you can leave it empty if you don't need this feature
-
-// const maintenances: MaintenanceConfig[] = []
+// 您可以在这里定义多个维护计划
+// 在维护期间，状态页上会显示一条警告信息
+// 此外，相关的宕机报警通知（如果有的话）将被跳过
+// 如果您不需要此功能，直接留空数组即可
 
 const maintenances: MaintenanceConfig[] = [
+  // 示例维护配置（当前已注释，如需使用请取消外层注释并修改参数）
+  /*
   {
-    // [Optional] Monitor IDs to be affected by this maintenance
-    monitors: ['foo_monitor', 'bar_monitor'],
-    // [Optional] default to "Scheduled Maintenance" if not specified
-    title: 'Test Maintenance',
-    // Description of the maintenance, will be shown at status page
-    body: 'This is a test maintenance, server software upgrade',
-    // Start time of the maintenance, in UNIX timestamp or ISO 8601 format
-    start: '2020-01-01T00:00:00+08:00',
-    // [Optional] end time of the maintenance, in UNIX timestamp or ISO 8601 format
-    // if not specified, the maintenance will be considered as on-going
-    end: '2050-01-01T00:00:00+08:00',
-    // [Optional] color of the maintenance alert at status page, default to "yellow"
+    // [可选] 受此维护影响的监控项 IDs
+    monitors: ['tokenplus_main', 'tokenplus_www'],
+    // [可选] 状态页提示标题，未指定则默认为 "Scheduled Maintenance" (计划维护)
+    title: '系统升级维护',
+    // 维护的详细描述，将显示在状态页上
+    body: '我们正在进行服务器软件升级，期间可能无法访问。',
+    // 维护的开始时间，使用 UNIX 时间戳或 ISO 8601 格式
+    start: '2026-07-21T00:00:00+08:00',
+    // [可选] 维护的结束时间，使用 UNIX 时间戳或 ISO 8601 格式
+    // 如果未指定，则认为该维护正在持续进行中
+    end: '2026-07-21T02:00:00+08:00',
+    // [可选] 状态页上维护警告的颜色，默认为 "yellow" (黄色)
     color: 'blue',
   },
+  */
 ]
 
-// Don't edit this line
+// 请勿编辑此行
 export { maintenances, pageConfig, workerConfig }
